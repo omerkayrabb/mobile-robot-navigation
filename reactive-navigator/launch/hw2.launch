@@ -1,0 +1,36 @@
+<launch>
+
+  <arg name="robot_name" default="$(env ROBOT_NAME)" />
+  <arg name="x_pos" default="0.0" />
+  <arg name="y_pos" default="0.0" />
+  <arg name="yaw" default="0.0" />
+
+  <include file="$(find turtlebot3_gazebo)/launch/spawn_robot.launch">
+
+    <arg name="robot_name" value="$(arg robot_name)" />
+    <arg name="x_pos" value="$(arg x_pos)" />
+    <arg name="y_pos" value="$(arg y_pos)" />
+    <arg name="yaw" value="$(arg yaw)" />
+
+  </include>
+
+  <node
+    pkg="hw2_omer_bekar"
+    type="hw2_navigator.py"
+    name="$(arg robot_name)_navigator"
+    output="screen">
+
+    <param
+      name="robot_name"
+      value="$(arg robot_name)" />
+
+  </node>
+
+  <node
+    pkg="rosbag"
+    type="record"
+    name="$(arg robot_name)_hw2_recorder"
+    args="-O $(env HOME)/hw2_$(env USER).bag /$(arg robot_name)/odom /$(arg robot_name)/cmd_vel /$(arg robot_name)/scan /hw2/goals"
+    output="screen" />
+
+</launch>

@@ -1,0 +1,39 @@
+# Regional prior: standard deviation 6 m in x/y, pi rad in yaw.
+# These are variances, NOT standard deviations. The prior is Gaussian.
+initial_pose_x: 1.66
+initial_pose_y: -12.46
+initial_pose_a: 0.0
+initial_cov_xx: 36.0
+initial_cov_yy: 36.0
+initial_cov_aa: 9.8696044
+min_particles: 6000
+max_particles: 10000
+kld_err: 0.02
+kld_z: 0.99
+odom_model_type: diff-corrected
+odom_alpha1: 0.10
+# test4 scan/encoder comparison showed unmodelled heading changes while moving.
+# Increase rotation uncertainty from translation (diff-corrected model).
+odom_alpha2: 0.50
+odom_alpha3: 0.10
+odom_alpha4: 0.10
+laser_model_type: likelihood_field
+laser_max_range: 15.0
+laser_min_range: -1.0
+laser_max_beams: 30
+laser_z_hit: 0.7
+laser_z_rand: 0.3
+laser_sigma_hit: 0.5
+laser_likelihood_max_dist: 2.0
+update_min_d: 0.10
+update_min_a: 0.1
+resample_interval: 3
+# Keep initialization regional; no uniform global recovery injection.
+recovery_alpha_slow: 0.0
+recovery_alpha_fast: 0.0
+transform_tolerance: 1.0
+gui_publish_rate: 2.0
+save_pose_rate: -1.0
+use_map_topic: true
+first_map_only: true
+tf_broadcast: true
